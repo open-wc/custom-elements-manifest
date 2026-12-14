@@ -244,9 +244,13 @@ function mapClassMember(source, classTemplate, context, node, statement, express
     if (hasIgnoreJSDoc(statement)) return;
     if (isBindCall(statement)) return;
 
+    const name = expression?.left?.name?.getText();
+    // e.g. `this[symbol] = 1` has no name that can be represented in the manifest
+    if (!name) return;
+
     existingMember = {
       kind: 'field',
-      name: expression?.left?.name?.getText(),
+      name,
     }
 
     if(!classTemplate.members){
